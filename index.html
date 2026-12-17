@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>MATLAB &amp; Simulink MCQ Quiz</title>
+<meta name="claude:search" content="موقع كويز تفاعلي بأسئلة اختيار من متعدد عن MATLAB وSimulink والميكاترونكس. تحل الأسئلة وتشوف الإجابة الصح فورًا ثم نتيجتك، وتقدر تعيد الكويز مع الخلط أو بالترتيب أو تعيد الأسئلة الغلط فقط. فيه وضع دارك ولايت وتصميم نظيف يشبه تطبيقات المذاكرة.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f3f4fa;--card:#fff;--tx:#1b2030;--mut:#6b7385;--bd:#e2e5ef;--pri:#4f46e5;--pri2:#7c3aed;--ok:#15803d;--okbg:#dcfce7;--no:#b91c1c;--nobg:#fee2e2;--sh:0 4px 18px rgba(30,40,90,.08);color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1119;--card:#1a1d2b;--tx:#eceef6;--mut:#99a2b7;--bd:#2b3042;--pri:#8b93ff;--pri2:#b28dff;--ok:#4ade80;--okbg:#12311d;--no:#f87171;--nobg:#3a1717;--sh:0 4px 18px rgba(0,0,0,.35);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1119;--card:#1a1d2b;--tx:#eceef6;--mut:#99a2b7;--bd:#2b3042;--pri:#8b93ff;--pri2:#b28dff;--ok:#4ade80;--okbg:#12311d;--no:#f87171;--nobg:#3a1717;--sh:0 4px 18px rgba(0,0,0,.35);color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:"Segoe UI",Tahoma,"Noto Sans Arabic",Arial,sans-serif;line-height:1.7;transition:background .25s,color .25s}
+main{max-width:680px;margin:0 auto;padding:14px 14px 40px}
+header{direction:ltr;display:flex;align-items:center;justify-content:space-between;gap:10px;margin:6px 0 14px}
+h1{font-size:clamp(.8rem,3.8vw,1.15rem);white-space:nowrap;margin:0;line-height:1.4}
+.g{background:linear-gradient(90deg,var(--pri),var(--pri2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.icon{width:42px;height:42px;border-radius:12px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font-size:1.2rem;cursor:pointer;box-shadow:var(--sh);flex:none}
+.tools{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px;font-size:.92rem}
+.chk{display:flex;align-items:center;gap:8px;cursor:pointer;color:var(--mut)}
+.chk input{width:18px;height:18px;accent-color:var(--pri)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:20px;margin-bottom:14px;box-shadow:var(--sh);animation:in .25s ease}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.bar{height:8px;background:var(--bd);border-radius:8px;overflow:hidden;margin-bottom:10px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--pri),var(--pri2));border-radius:8px;transition:width .35s}
+.meta{color:var(--mut);font-size:.88rem;display:flex;justify-content:space-between}
+.q{font-size:1.15rem;font-weight:600;margin:16px 0 12px;line-height:1.65}
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:start;padding:12px 14px;margin:9px 0;border:1.5px solid var(--bd);border-radius:14px;background:var(--card);color:var(--tx);font:inherit;cursor:pointer;transition:transform .08s,border-color .15s,background .15s}
+.opt:hover:not(:disabled){border-color:var(--pri);transform:translateY(-1px)}
+.opt:active:not(:disabled){transform:scale(.99)}
+.opt .b{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--bg);color:var(--mut);font-weight:700;font-size:.85rem;direction:ltr}
+.opt .t{flex:1;min-width:0;overflow-wrap:anywhere}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}
+.opt.ok .b{background:var(--ok);color:#fff}
+.opt.no{border-color:var(--no);background:var(--nobg)}
+.opt.no .b{background:var(--no);color:#fff}
+.opt:disabled{cursor:default;color:var(--tx)}
+.exp{margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--bg);border:1px dashed var(--bd)}
+.btn{padding:11px 20px;border:0;border-radius:12px;background:linear-gradient(90deg,var(--pri),var(--pri2));color:#fff;font:inherit;font-weight:600;cursor:pointer;margin:8px 0 0 8px;box-shadow:var(--sh)}
+.btn.sec{background:transparent;color:var(--pri);border:1.5px solid var(--pri);box-shadow:none}
+.btn:active{transform:scale(.97)}
+.ring{width:150px;height:150px;border-radius:50%;margin:6px auto 10px;display:grid;place-items:center;background:conic-gradient(var(--pri) calc(var(--p)*1%),var(--bd) 0)}
+.ring span{width:118px;height:118px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-size:2rem;font-weight:700;color:var(--pri)}
+.center{text-align:center}
+.chips{display:flex;justify-content:center;gap:10px;margin:8px 0 6px}
+.chip{padding:4px 14px;border-radius:99px;font-size:.9rem;font-weight:600}
+.chip.g{background:var(--okbg);color:var(--ok)}.chip.r{background:var(--nobg);color:var(--no)}
+textarea{width:100%;min-height:220px;padding:12px;border:1px solid var(--bd);border-radius:12px;background:var(--bg);color:var(--tx);font:inherit;direction:rtl;margin-top:8px}
+summary{cursor:pointer;font-weight:600}
+.rev{padding:10px 0;border-top:1px solid var(--bd)}
+.rev:first-of-type{border-top:0}
+code{direction:ltr;unicode-bidi:isolate;font-family:Consolas,monospace;font-size:.92em;background:var(--bg);padding:1px 6px;border-radius:6px}
+.msg{color:var(--no);margin-top:6px}
+.by{font-weight:700;color:var(--mut);font-size:.9rem;margin-bottom:2px}
+.chs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.ch{padding:7px 12px;border-radius:99px;border:1.5px solid var(--bd);background:var(--card);color:var(--tx);font:inherit;font-size:.85rem;cursor:pointer}
+.ch.on{background:linear-gradient(90deg,var(--pri),var(--pri2));color:#fff;border-color:transparent}
+.ch small{opacity:.75}
+.gd{color:var(--ok)}.bd2{color:var(--no)}.exp b{font-size:1.05rem}
+.welcome{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:16px 18px;border-radius:18px;margin-bottom:14px;background:linear-gradient(90deg,#4f46e5,#7c3aed);color:#fff;box-shadow:var(--sh);animation:in .4s ease}
+.welcome b{font-size:1.1rem}
+.welcome .x{flex:none;width:30px;height:30px;border-radius:50%;border:0;background:rgba(255,255,255,.2);color:#fff;font-size:.9rem;cursor:pointer}
+.hint{color:var(--mut);font-size:.82rem;text-align:center;margin-top:6px}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div><div class="by">👤 Amar osama</div><h1>📝 <span class="g">MATLAB &amp; Simulink Mechatronics MCQ</span></h1></div>
+  <button class="icon" id="theme" title="تغيير الوضع" aria-label="تغيير الوضع">🌙</button>
+</header>
+<div class="welcome" id="wel" dir="ltr"><div><b>👋 Welcome, future engineer!</b><div>Ready to put your MATLAB &amp; Simulink skills to the test? Pick a chapter, take your time, and learn from every question. You’ve got this! 🚀</div></div><button class="x" id="welx" aria-label="Close">✕</button></div>
+<div id="chs" class="chs"></div>
+<div class="tools">
+  <label class="chk"><input type="checkbox" id="sh" checked> 🔀 خلط الأسئلة والاختيارات</label>
+  <button class="btn sec" id="restart" style="margin:0">↻ ابدأ من جديد</button>
+</div>
+<div id="app" dir="ltr"></div>
+</main>
+<script>
+const SAMPLE = `## MATLAB Basics
+
+What does the acronym MATLAB stand for?
+A) Mathematical Laboratory
+*B) Matrix Laboratory
+C) Machine Learning Laboratory
+D) Mechatronics Analysis Tool
+
+Which window in the MATLAB desktop environment displays all variables currently stored in memory along with their values and sizes?
+A) Command Window
+B) Current Folder
+C) Command History
+*D) Workspace
+
+If you execute an expression in the Command Window without assigning it to a variable (e.g., \`>> 5 + 5\`), where does MATLAB store the result?
+A) temp
+*B) ans
+C) out
+D) res
+
+What is the purpose of placing a semicolon (\`;\`) at the end of a MATLAB statement?
+A) It ends the program execution
+B) It turns the line into a comment
+*C) It suppresses displaying the output in the Command Window
+D) It clears the variable from memory
+
+Which symbol is used in MATLAB to write a single-line comment?
+A) //
+B) #
+*C) %
+D) /*
+
+Which key allows you to quickly recall previously executed commands in the Command Window?
+A) Tab key
+*B) Up-arrow key (↑)
+C) Escape key (Esc)
+D) Spacebar
+
+What happens when you type \`5x\` in MATLAB (where \`x = 10\`)?
+A) It evaluates to 50
+B) It creates a variable named 5x
+*C) It produces an 'Unexpected MATLAB expression' syntax error
+D) It concatenates 5 and 10
+
+## Expressions & Operators
+
+According to MATLAB's operator precedence rules, in what order are mathematical operations evaluated?
+A) Additions, Multiplications, Exponentials, Parentheses
+*B) Parentheses, Exponentials, Multiplications/Divisions, Additions/Subtractions
+C) Exponentials, Parentheses, Additions/Subtractions, Multiplications/Divisions
+D) Left-to-right regardless of operator type
+
+What is the output of the MATLAB expression \`10 + 6 * 4^2 - 8 / 2\`?
+A) 252
+*B) 102
+C) 124
+D) 68
+
+What is the output of \`(10 + 6) * 4^2 - 8 / 2\`?
+A) 102
+*B) 252
+C) 256
+D) 248
+
+In MATLAB, which brackets are strictly reserved for arithmetic grouping?
+A) Square brackets \`[ ]\`
+B) Curly braces \`{ }\`
+*C) Round brackets / Parentheses \`( )\`
+D) Angle brackets \`< >\`
+
+What is the output of \`1 / 2 + 3^2 + 4 / 5 * 6 / 7\` (rounded to 4 decimal places)?
+A) 0.7766
+*B) 10.1857
+C) 9.5000
+D) 11.0231
+
+If \`x = 3\` and \`y = 5\`, what does \`(x + y) / (x - y)\` evaluate to in MATLAB?
+A) 4
+*B) -4
+C) -0.25
+D) 0.25
+
+Which built-in MATLAB function calculates the exponential e^a?
+A) e(a)
+B) power(e, a)
+*C) exp(a)
+D) exp10(a)
+
+Which MATLAB statement properly converts a motor speed of N = 1200 rpm into angular velocity $\\omega$ in rad/s?
+*A) omega = 2*pi*N / 60
+B) omega = 2*pi*N * 60
+C) omega = (pi*N) / 180
+D) omega = N / (2*pi*60)
+
+## Vectors & Matrices
+
+How are elements separated within the same row when defining a vector or matrix in MATLAB?
+A) Semicolons (\`;\`)
+*B) Spaces or commas (\`,\`)
+C) Colons (\`:\`)
+D) Forward slashes (\`/\`)
+
+How do you create a column vector \`c\` directly in MATLAB?
+A) c = [1, 2, 3, 4]
+B) c = (1; 2; 3; 4)
+*C) c = [1; 2; 3; 4]
+D) c = {1, 2, 3, 4}
+
+What does the apostrophe operator (\`'\`) do when applied to a matrix or vector \`v\` (e.g., \`v'\`)?
+A) Inverts the matrix
+*B) Transposes it (swaps rows and columns)
+C) Squares every element
+D) Negates all values
+
+If \`A = [1 2 3]\`, what is the result of the scalar broadcasting operation \`C = 3 + A\`?
+A) Error: Dimension mismatch
+B) [4 2 3]
+*C) [4 5 6]
+D) [3 6 9]
+
+What vector is generated by the colon operator expression \`nv = 1:2:9\`?
+A) [1 2 9]
+*B) [1 3 5 7 9]
+C) [2 4 6 8]
+D) [1 2 3 4 5 6 7 8 9]
+
+What does the command \`linspace(3, 15, 5)\` generate?
+A) [3 8 13]
+*B) [3 6 9 12 15]
+C) [3 5 7 9 11 13 15]
+D) A 5x5 matrix ranging from 3 to 15
+
+Given \`rv = [3 55 11]\`, if you execute \`rv(2) = 8;\` followed by \`rv(6) = 13;\`, what is the resulting vector \`rv\`?
+A) [3 8 11 13]
+*B) [3 8 11 0 0 13]
+C) Error: Index exceeds array bounds
+D) [3 55 8 11 0 13]
+
+What is the primary difference between \`*\` and \`.*\` in MATLAB?
+A) \`*\` is element-wise multiplication; \`.*\` is matrix multiplication
+*B) \`*\` performs standard matrix multiplication; \`.*\` performs element-wise multiplication
+C) \`*\` works only on scalars; \`.*\` works only on vectors
+D) There is no difference between them
+
+To perform standard matrix multiplication \`A * B\`, what dimensional condition must be satisfied?
+A) A and B must have the exact same dimensions (m x n and m x n)
+B) Both A and B must be square matrices
+*C) The number of columns in A must equal the number of rows in B (m x n and n x p)
+D) The number of rows in A must equal the number of rows in B
+
+If \`A = [2 4; 6 8]\`, what is the result of \`I = A.^2\`?
+*A) [4 16; 36 64]
+B) [28 40; 60 88]
+C) [4 8; 12 16]
+D) [2 4; 6 8]
+
+What are the dimensions of the matrix created by \`ones(2, 4)\`?
+A) 4 rows by 2 columns
+*B) 2 rows by 4 columns
+C) 2 rows by 2 columns
+D) 4 rows by 4 columns
+
+Given a matrix \`mat\`, what does the slicing expression \`mat(1, :)\` extract?
+A) All rows in column 1
+*B) All columns in row 1
+C) Only the first element mat(1,1)
+D) The diagonal elements of mat
+
+Given a matrix \`mat\`, what does \`mat(:, 2)\` extract?
+A) Row 2 across all columns
+*B) Column 2 across all rows
+C) The first two columns
+D) The first two rows
+
+If \`mat\` is a 3x2 matrix, what values are assigned to \`r\` and \`c\` after executing \`[r, c] = size(mat)\`?
+A) r = 2, c = 3
+*B) r = 3, c = 2
+C) r = 6, c = 1
+D) r = 3, c = 3
+
+What does \`length(vec)\` return when \`vec\` is a 1x4 row vector?
+A) 1
+*B) 4
+C) [1 4]
+D) 2
+
+Given \`A = [10 20 30; 40 50 60; 70 80 90]\`, what is the value of \`A(2, 3)\`?
+A) 40
+B) 50
+*C) 60
+D) 80
+
+In the linear system 𝟐𝒙𝟏 + 𝟑𝒙𝟐 = 𝟏𝟑 and 𝟒𝒙𝟏 − 𝒙𝟐 = 𝟓, what is the solution vector 𝑿 = [𝒙𝟏; 𝒙𝟐]?
+A) [3; 2]
+*B) [2; 3]
+C) [1; 4]
+D) [4; 1]
+
+## Trigonometry & Complex Numbers
+
+Which MATLAB function calculates the sine of an angle given in degrees?
+A) sin(x)
+*B) sind(x)
+C) sin_deg(x)
+D) dsin(x)
+
+What units do the standard MATLAB trigonometric functions \`sin()\`, \`cos()\`, and \`tan()\` expect?
+A) Degrees
+*B) Radians
+C) Gradians
+D) Revolutions
+
+Which built-in MATLAB function converts an angle from degrees to radians?
+A) rad2deg(x)
+*B) deg2rad(x)
+C) toRadians(x)
+D) rad(x)
+
+Given a complex number \`y = 4 + 3j\`, what does \`abs(y)\` return?
+A) 7
+B) 1
+*C) 5
+D) 25
+
+Given \`y = 4 + 3j\`, what unit does \`angle(y)\` return?
+A) Degrees
+*B) Radians
+C) Revolutions
+D) Percentage
+
+How do you convert the phase angle returned by \`angle(Z)\` into degrees in MATLAB?
+A) angle(Z) * pi / 180
+*B) angle(Z) * 180 / pi
+C) sind(angle(Z))
+D) abs(angle(Z))
+
+What does the MATLAB function \`conj(4 + 3j)\` return?
+A) -4 - 3i
+*B) 4 - 3i
+C) -4 + 3i
+D) 3 + 4i
+
+How is a polar complex number 𝒛 = 𝟐𝟓∠−𝟓𝟒𝒐 properly written in MATLAB using Euler's formula?
+A) 25 * exp(-54)
+*B) 25 * exp(-j * 54 * pi / 180)
+C) 25 * (sind(-54) + 1j*cosd(-54))
+D) 25 * log(-1j * 54)
+
+Given 𝒁𝟏 = 𝟔 + 𝒋𝟖 and 𝒁𝟐 = 𝟒 − 𝒋𝟑, what is 𝒁𝟏 + 𝒁𝟐 in MATLAB?
+A) 10 + 11i
+*B) 10 + 5i
+C) 2 + 5i
+D) 24 - 24i
+
+## AC Circuit Impedance
+
+What is the formula for inductive reactance 𝑿𝑳coded in MATLAB?
+A) XL = 1 / (2 * pi * f * L)
+*B) XL = 2 * pi * f * L
+C) XL = pi * f * L^2
+D) XL = 2 * f * L
+
+What is the formula for capacitive reactance 𝑿𝑪 coded in MATLAB?
+A) XC = 2 * pi * f * C
+*B) XC = 1 / (2 * pi * f * C)
+C) XC = 1 / (pi * f * C)
+D) XC = (2 * pi * f) / C
+
+How is the complex impedance 𝒁 of a series RL circuit modeled in MATLAB?
+A) Z = R - j * XL
+*B) Z = R + j * XL
+C) Z = XL + j * R
+D) Z = R / (j * XL)
+
+How is the complex impedance 𝒁 of a series RC circuit modeled in MATLAB?
+A) Z = R + j * XC
+*B) Z = R - j * XC
+C) Z = XC - j * R
+D) Z = R * j * XC
+
+How is the complex impedance 𝒁 of a series RLC circuit modeled in MATLAB?
+A) Z = R + j * (XL + XC)
+*B) Z = R + j * (XL - XC)
+C) Z = R - j * (XL - XC)
+D) Z = (R + XL) - j * XC
+
+## Plotting
+
+What is the fundamental requirement for vectors \`x\` and \`y\` when calling \`plot(x, y)\` in MATLAB?
+A) They must both be column vectors
+*B) They must have the exact same length
+C) They must contain only positive integers
+D) x must be sorted in descending order
+
+In the command \`plot(x, y, '-mo')\`, what do the three characters \`'-mo'\` specify?
+A) Dashed line, magenta color, circle marker
+*B) Solid line, magenta color, circle marker
+C) Dotted line, maroon color, octagon marker
+D) Solid line, black color, diamond marker
+
+Which line specifier character represents a dashed line in MATLAB \`plot()\`?
+A) \`-\`
+B) \`:\`
+*C) \`--\`
+D) \`-.\`
+
+Which color character in MATLAB \`plot()\` represents black?
+A) \`b\`
+B) \`bl\`
+*C) \`k\`
+D) \`w\`
+
+What does the \`axis([0, 10, 0, 200])\` command control?
+A) Creates 4 subplots
+*B) Sets x-axis limits from 0 to 10 and y-axis limits from 0 to 200
+C) Sets x-axis limits from 0 to 200 and y-axis limits from 0 to 10
+D) Draws a grid with 10 rows and 200 columns
+
+What does the \`grid on\` command do to a MATLAB figure?
+*A) Turns on major grid lines on the plot axes
+B) Arranges multiple figures into a grid
+C) Exports the plot data to an Excel grid
+D) Snaps data points to integer coordinates
+
+Which MATLAB function draws a closed, filled 2D polygon defined by vertex vectors \`x\` and \`y\` with color \`c\`?
+A) poly(x, y, c)
+*B) fill(x, y, c)
+C) area(x, y, c)
+D) shape(x, y, c)
+
+Which command is used to plot a 3D parametric curve defined by vectors \`x\`, \`y\`, and \`z\`?
+A) plot(x, y, z)
+*B) plot3(x, y, z)
+C) mesh(x, y, z)
+D) surf3(x, y, z)
+
+## Simulink
+
+What is Simulink in the MATLAB ecosystem?
+A) A text-only command-line debugger
+*B) A graphical programming environment for modeling, simulating, and analyzing dynamic and mechatronic systems using interconnected blocks
+C) A database management tool for SQL queries
+D) A tool strictly for 2D photo editing
+
+What is the standard file extension for a Simulink model?
+A) .m
+B) .mat
+*C) .slx
+D) .fig
+
+How can you launch Simulink directly from the MATLAB Command Window?
+A) Type \`open_sim\`
+*B) Type \`simulink\`
+C) Type \`start_blocks\`
+D) Type \`gui_sim\`
+
+Which block is mandatory in any Simscape Electrical / Specialized Power Systems circuit simulation to define the simulation solver type (e.g., Continuous or Discrete)?
+A) Scope
+B) Mux
+*C) powergui
+D) Terminator
+
+Under which Simulink library path are blocks like \`DC Voltage Source\`, \`Series RLC Branch\`, and \`Voltage Measurement\` located?
+A) Simulink / Commonly Used Blocks
+*B) Simscape / Electrical / Specialized Power Systems / Fundamental Blocks
+C) Simulink / Sinks
+D) Control System Toolbox / Linear
+
+How must a \`Voltage Measurement\` block be connected to measure the potential difference across a resistor in Simulink?
+A) In series with the resistor
+*B) In parallel across the resistor terminals (+ and -)
+C) Connected only to the ground node
+D) Connected to the powergui block
+
+How must a \`Current Measurement\` block be connected to measure the current flowing through a branch in Simulink?
+A) In parallel across the branch
+*B) In series within the branch path
+C) Connected across the voltage source
+D) Floating without ground connection
+
+Which Sink block displays the numerical simulation output value directly as a number on the Simulink canvas?
+A) Scope
+*B) Display
+C) XY Graph
+D) To Workspace
+
+According to the Superposition Theorem, how do you analyze a linear circuit with multiple independent sources in Simulink?
+A) Activate all sources simultaneously and divide the output by the number of sources
+*B) Turn off all independent sources except one, find its individual contribution, repeat for each source, and algebraically sum the results
+C) Replace all resistors with short circuits
+D) Remove the ground reference`;
+
+const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const fmt=s=>esc(s).replace(/`([^`]+)`/g,"<code>$1</code>");
+let bank=[],chs=[],sel=new Set(),order=[],pos=0,wrong=[],score=0,locked=false,cur=null,optShuffle=true;
+const $=id=>document.getElementById(id);
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const all=()=>bank.map((_,i)=>i).filter(i=>!sel.size||sel.has(bank[i].ch));
+
+/* theme */
+const root=document.documentElement;
+const isDark=()=>root.dataset.theme?root.dataset.theme==="dark":matchMedia("(prefers-color-scheme:dark)").matches;
+function paintTheme(){$("theme").textContent=isDark()?"☀️":"🌙"}
+try{const t=localStorage.getItem("quiz-theme");if(t)root.dataset.theme=t}catch(e){}
+$("theme").onclick=()=>{const t=isDark()?"light":"dark";root.dataset.theme=t;try{localStorage.setItem("quiz-theme",t)}catch(e){}paintTheme()};
+paintTheme();
+
+/* parsing */
+function parse(text){
+  const out=[],cn=[];let ch=-1;
+  for(const block of text.trim().split(/\n\s*\n/)){
+    const lines=block.split("\n").map(l=>l.trim()).filter(Boolean);
+    if(!lines.length)continue;
+    if(/^##/.test(lines[0])){cn.push(lines.shift().replace(/^#+\s*/,""));ch=cn.length-1;if(!lines.length)continue}
+    if(ch<0){cn.push("General");ch=0}
+    const q={q:fmt(lines[0]),o:[],e:"",ch};
+    for(const l of lines.slice(1)){
+      let m=l.match(/^(شرح|Explanation)\s*[:：]\s*(.+)$/i);
+      if(m){q.e=fmt(m[2]);continue}
+      m=l.match(/^(\*)?\s*([A-Za-z\u0621-\u064A])\s*[\)\.\-]\s*(.+)$/);
+      if(m)q.o.push({t:fmt(m[3]),c:!!m[1]});
+    }
+    if(q.o.length<2||q.o.filter(x=>x.c).length!==1)throw new Error("السؤال «"+lines[0].slice(0,50)+"» لازم يكون فيه خيارين على الأقل وإجابة صح واحدة (بنجمة *).");
+    out.push(q);
+  }
+  if(!out.length)throw new Error("مفيش أسئلة.");
+  out.chs=cn;return out;
+}
+
+const OK=["🎉 Awesome! Keep it up!","🔥 Excellent work!","💪 You’re on fire!","⭐ Great job!","🏆 Perfect answer!"];
+const BAD=["Not quite! Try again.","Oops! Better luck next time.","Don’t give up! Keep learning."];
+const pickMsg=a=>a[Math.floor(Math.random()*a.length)];
+
+/* chapters */
+function chips(){
+  const box=$("chs");
+  if(chs.length<2){box.innerHTML="";return}
+  const cnt=i=>bank.filter(q=>q.ch===i).length;
+  box.innerHTML=`<button class="ch ${sel.size?"":"on"}" data-c="all">📚 الكل <small>(${bank.length})</small></button>`+chs.map((n,i)=>`<button dir="ltr" class="ch ${sel.has(i)?"on":""}" data-c="${i}">${i+1}. ${esc(n)} <small>(${cnt(i)})</small></button>`).join("");
+  box.querySelectorAll(".ch").forEach(b=>b.onclick=()=>{
+    const c=b.dataset.c;
+    if(c==="all")sel.clear();else{const i=+c;sel.has(i)?sel.delete(i):sel.add(i);if(sel.size===chs.length)sel.clear()}
+    chips();start(all(),$("sh").checked);
+  });
+}
+
+/* quiz flow */
+function start(idxs,sh){
+  optShuffle=sh;order=sh?shuffle(idxs):[...idxs];pos=0;wrong=[];score=0;render();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function render(){
+  const app=$("app");
+  if(pos>=order.length){
+    const pct=Math.round(score/order.length*100);
+    app.innerHTML=`<div class="card center">
+    <div class="ring" style="--p:${pct}"><span>${pct}%</span></div>
+    <div class="score" style="font-size:1.3rem;font-weight:700">${score} out of ${order.length}</div>
+    <div class="chips"><span class="chip g">✔ ${score} correct</span><span class="chip r">✘ ${wrong.length} wrong</span></div>
+    <p>${pct>=80?"Outstanding! 🎉":pct>=50?"Good job, you can do even better 💪":"Keep studying and try again 📚"}</p>
+    <div><button class="btn" id="again">🔀 Retry (shuffled)</button>
+    <button class="btn sec" id="ordered">↻ Retry (same order)</button>
+    ${wrong.length?`<button class="btn sec" id="rw">🔁 Wrong questions only (${wrong.length})</button>`:""}</div></div>
+    ${wrong.length?`<div class="card"><b>Review: questions you missed</b>${wrong.map(i=>{const q=bank[i];return `<div class="rev"><div dir="auto">${q.q}</div><div dir="auto" style="color:var(--ok);margin-top:4px">✔ ${q.o.find(x=>x.c).t}</div>${q.e?`<div class="meta" style="display:block" dir="auto">${q.e}</div>`:""}</div>`}).join("")}</div>`:""}`;
+    $("again").onclick=()=>start(all(),true);
+    $("ordered").onclick=()=>start(all(),false);
+    if(wrong.length)$("rw").onclick=()=>start([...wrong],true);
+    return;
+  }
+  const qi=order[pos],q=bank[qi];locked=false;
+  cur={qi,opts:optShuffle?shuffle(q.o):[...q.o]};
+  app.innerHTML=`<div class="card">
+  <div class="bar"><i style="width:${pos/order.length*100}%"></i></div>
+  <div class="meta"><span>Question ${pos+1} of ${order.length}</span><span>✔ ${score}</span></div>
+  <div class="q" dir="auto">${q.q}</div>
+  <div id="opts">${cur.opts.map((o,i)=>`<button class="opt" data-i="${i}"><span class="b">${"ABCDEF"[i]}</span><span class="t" dir="auto">${o.t}</span></button>`).join("")}</div>
+  <div id="fb"></div></div>
+  <div class="hint">⌨️ Press A–D to answer, Enter for next</div>`;
+  document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>pick(+b.dataset.i));
+}
+
+function pick(i){
+  if(locked||!cur||i<0||i>=cur.opts.length)return;locked=true;
+  const q=bank[cur.qi],right=cur.opts[i].c;
+  if(right)score++;else wrong.push(cur.qi);
+  document.querySelectorAll(".opt").forEach((b,k)=>{
+    b.disabled=true;
+    if(cur.opts[k].c)b.classList.add("ok");
+    else if(k===i)b.classList.add("no");
+  });
+  const last=pos===order.length-1;
+  $("fb").innerHTML=`<div class="exp"><b class="${right?"gd":"bd2"}">${right?pickMsg(OK):pickMsg(BAD)}</b>${q.e?`<div dir="auto">${q.e}</div>`:""}</div>
+  <button class="btn" id="next">${last?"See results 🏁":"Next question →"}</button>`;
+  $("next").onclick=next;$("next").focus({preventScroll:true});
+}
+function next(){pos++;render();window.scrollTo({top:0,behavior:"smooth"})}
+
+document.addEventListener("keydown",e=>{
+  if(/TEXTAREA|INPUT/.test(e.target.tagName)||e.ctrlKey||e.metaKey)return;
+  if(pos>=order.length)return;
+  const k=e.key.toLowerCase(),i="abcd".indexOf(k),n=parseInt(k)-1;
+  if(!locked){if(i>=0)pick(i);else if(n>=0&&n<6)pick(n)}
+  else if(e.key==="Enter"&&e.target.id!=="next"){next()}
+});
+
+function load(text){
+  try{bank=parse(text);chs=bank.chs;sel.clear();chips();start(all(),$("sh").checked);return true}
+  catch(e){console.error(e);return false}
+}
+$("restart").onclick=()=>start(all(),$("sh").checked);
+$("welx").onclick=()=>$("wel").remove();
+load(SAMPLE);
+</script>
+</body>
+</html>
